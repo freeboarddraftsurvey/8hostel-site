@@ -1,0 +1,15 @@
+{
+  "id": "./guest.html",
+  "name": "StayLock Guest Key",
+  "short_name": "My Key",
+  "start_url": "./guest.html",
+  "scope": "./",
+  "display": "standalone",
+  "related_applications": [{ "platform": "webapp", "url": "https://freeboarddraftsurvey.github.io/staylock/guest.webmanifest" }],
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "icons": [
+    { "src": "guest-icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "guest-icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
