@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Copies the public Staylo website + booking pages from freeboarddraftsurvey.github.io/staylo
+# into ./site for book.8hostel.com. No secrets needed (public files only).
+set -euo pipefail
+SRC="${SRC:-https://raw.githubusercontent.com/freeboarddraftsurvey/freeboarddraftsurvey.github.io/main/staylo}"
+DOMAIN="${DOMAIN:-book.8hostel.com}"
+OUT="${1:-site}"
+rm -rf "$OUT.new"; mkdir -p "$OUT.new/assets"
+for f in site.html book.html short.html short-qr.html review.html manage.html assets/8hostel-logo-email.png; do
+  q=""; case "$SRC" in http*) q="?$(date +%s)";; esac; curl -fsSL --retry 3 "$SRC/$f$q" -o "$OUT.new/$f"
+done
+# Links that pointed to the main site's other folders now point there in full.
+sed -i 's#\.\./staylock/#https://freeboarddraftsurvey.github.io/staylock/#g' "$OUT.new"/*.html
+cp "$OUT.new/site.html" "$OUT.new/index.html"
+cat > "$OUT.new/sitemap.xml" <<XML
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://$DOMAIN/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://$DOMAIN/book.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+</urlset>
+XML
+printf 'User-agent: *\nAllow: /\nSitemap: https://%s/sitemap.xml\n' "$DOMAIN" > "$OUT.new/robots.txt"
+echo "$DOMAIN" > "$OUT.new/CNAME"
+touch "$OUT.new/.nojekyll"
+rm -rf "$OUT"; mv "$OUT.new" "$OUT"

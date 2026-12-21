@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://book.8hostel.com/sitemap.xml
