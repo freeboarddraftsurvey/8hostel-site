@@ -18,11 +18,12 @@ done
 sed -i 's#\.\./staylo/#../#g' "$OUT.new"/staylock/*.html
 # Staylo (the PMS for staff) at book.8hostel.com/staylo.html; the home page is the hostel website
 mv "$OUT.new/index.html" "$OUT.new/staylo.html"
+# the main website is 8hostel.com; tell Google that this copy is the same page
+sed -i 's#<link rel="canonical"[^>]*>#<link rel="canonical" href="https://8hostel.com/"><script>window.CANON="https://8hostel.com/"</script>#' "$OUT.new/site.html"
 cp "$OUT.new/site.html" "$OUT.new/index.html"
 cat > "$OUT.new/sitemap.xml" <<XML
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://$DOMAIN/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://$DOMAIN/book.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
 </urlset>
 XML
