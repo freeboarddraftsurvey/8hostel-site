@@ -27,6 +27,12 @@ cat > "$OUT.new/sitemap.xml" <<XML
 </urlset>
 XML
 printf 'User-agent: *\nAllow: /\nDisallow: /staylo.html\nSitemap: https://%s/sitemap.xml\n' "$DOMAIN" > "$OUT.new/robots.txt"
+# old links of the previous website (8hostel.com/rooms/, /booking/ ...) and mistyped links open the right page
+cat > "$OUT.new/404.html" <<'HTML'
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>8 Hostel</title>
+<script>(function(){ var p=location.pathname.toLowerCase(), to="/"; if(/\/booking(\/|$)/.test(p)) to="/book.html"; else if(/\/guest-account(\/|$)/.test(p)) to="/manage.html"; location.replace(to); })();</script></head>
+<body style="font:16px system-ui,sans-serif;text-align:center;padding:60px 20px;color:#111"><p>Opening 8 Hostel…</p><p><a href="/" style="color:#e3121b">Go to the website</a> · <a href="/book.html" style="color:#e3121b">Book a room</a></p></body></html>
+HTML
 echo "$DOMAIN" > "$OUT.new/CNAME"
 touch "$OUT.new/.nojekyll"
 rm -rf "$OUT"; mv "$OUT.new" "$OUT"
